@@ -22,6 +22,9 @@ public class ProctorLensPlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
     case "setOverlaysHidden":
       // No app can float over another one here
       result(false)
+    case "hasBundle":
+      let name = call.arguments as? String
+      result(name != nil && Bundle.main.path(forResource: name, ofType: "bundle") != nil)
     case "encodeJpeg":
       encodeJpeg(call.arguments, result: result)
     default:

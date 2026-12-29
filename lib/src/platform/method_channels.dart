@@ -1,8 +1,10 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/device_environment.dart';
+import '../../core/exceptions.dart';
 import '../util/proctor_log.dart';
 
 /// The native side: what the phone knows about windows, screens and capture.
@@ -37,6 +39,20 @@ class ProctorPlatform {
   /// cannot do that.
   Future<bool> setOverlaysHidden(bool isHidden) async =>
       await _methods.invokeMethod<bool>('setOverlaysHidden', isHidden) ?? false;
+
+  /// Makes sure that ML Kit's [bundle] with the models for [module] is there.
+  ///
+  /// On iOS every app has to add it by itself, see the README. ML Kit does not
+  /// say so when it is missing: it sees no faces at all, or ends the app.
+  Future<void> requireModels(String bundle, {required String module}) async {
+    if (defaultTargetPlatform != TargetPlatform.iOS) return;
+    if (await _methods.invokeMethod<bool>('hasBundle', bundle) ?? false) return;
+    throw ProctorModuleException(
+      module,
+      '$bundle.bundle is missing in the app. Add it as the iOS setup in the '
+      'README of proctor_lens says.',
+    );
+  }
 
   /// A camera picture as an upright JPEG, at most [maxSide] pixels long.
   Future<Uint8List?> encodeJpeg({

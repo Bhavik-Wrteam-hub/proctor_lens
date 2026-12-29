@@ -32,6 +32,8 @@ migrate_working_dir/
 
 # Only for this package's own development
 /prompt.md
+/marketing/
+/doc/images/
 /example/ios/Podfile.lock
 /example/pubspec.lock
 /example/ios/Flutter/ephemeral/

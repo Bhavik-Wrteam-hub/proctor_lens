@@ -12,6 +12,9 @@ class PermissionResult {
   final bool isGranted;
 
   /// The system will not ask again: send the user to the phone's settings.
+  ///
+  /// On Android only the answer to a request can tell. Merely checking the
+  /// permission gives false there.
   final bool isPermanentlyDenied;
 
   /// For example `Camera`.

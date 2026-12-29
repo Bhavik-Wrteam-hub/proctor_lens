@@ -1,3 +1,34 @@
+## 0.2.0
+
+Moves to Google ML Kit 1.0 and permission_handler 13. The Dart code of your app
+stays the same, but its Android and iOS projects need changes. The README has
+the whole setup.
+
+**Android**
+
+* Set `compileSdk = 37`. `minSdk` stays 24.
+* `checkPermissions` no longer reports `isPermanentlyDenied`: Android cannot tell
+  before you ask. `requestPermissions` still does.
+
+**iOS**
+
+* ML Kit now needs Swift Package Manager, which is on by default in Flutter.
+  iOS 15.5 stays the lowest version.
+* Take `mlkit_apple_silicon_simulator_patch`, and the `require` above it, out of
+  `ios/Podfile`. `pod install` fails with them. `PERMISSION_CAMERA=1` can go too:
+  the permission now follows from `NSCameraUsageDescription`.
+* Add two model files to the Runner target, and the linker flags `-ObjC` and
+  `-all_load`.
+* `start` throws a `ProctorModuleException` when a model is not in the app.
+  Without this check ML Kit would find no faces, or end the app.
+
+## 0.1.1
+
+* A new README, with pictures, the default limits and answers to common
+  questions, and screenshots on pub.dev.
+* `ProctorCameraPreview` no longer imports the Material library, which newer
+  Flutter versions report as deprecated.
+
 ## 0.1.0
 
 First public version.

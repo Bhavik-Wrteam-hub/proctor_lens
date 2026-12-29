@@ -14,7 +14,7 @@ dependencies:
   proctor_lens:
     path: ../
 
-  permission_handler: ^12.0.3
+  permission_handler: ^13.1.1
 
 dev_dependencies:
   flutter_test:
@@ -23,5 +23,8 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
 flutter:
+  # ML Kit for iOS comes as a Swift package only
+  config:
+    enable-swift-package-manager: true
 
   uses-material-design: true

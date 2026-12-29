@@ -11,6 +11,7 @@ import '../core/proctor_module.dart';
 import '../core/permission_result.dart';
 import '../events/event_types.dart';
 import '../src/platform/camera_permission.dart';
+import '../src/platform/method_channels.dart';
 import '../src/util/failure_watch.dart';
 import '../src/util/proctor_log.dart';
 import '../src/util/signal_gate.dart';
@@ -81,7 +82,12 @@ class MlKitObjectAnalyzer implements ObjectAnalyzer {
 
   @override
   Future<void> open(double minConfidence) async {
-    _detector ??= ObjectDetector(
+    if (_detector != null) return;
+    await ProctorPlatform.instance.requireModels(
+      'MLKitObjectDetectionCommonResources',
+      module: 'ObjectDetection',
+    );
+    _detector = ObjectDetector(
       options: LocalObjectDetectorOptions(
         mode: DetectionMode.single,
         modelPath: await _copyModel(),

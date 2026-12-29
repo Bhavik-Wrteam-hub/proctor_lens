@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -154,6 +155,37 @@ void main() {
     expect(events[1].elapsed, const Duration(milliseconds: 1500));
     expect(events.first.metadata!['modules'], ['a']);
   });
+
+  for (final (name, module, bundle) in [
+    ('faces', FaceDetectionModule.new, 'GoogleMVFaceDetectorResources'),
+    (
+      'objects',
+      ObjectDetectionModule.new,
+      'MLKitObjectDetectionCommonResources',
+    ),
+  ]) {
+    test('on iOS it does not start without the models for $name', () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      final camera = FakeFrameSource();
+      final detector = ProctorLens(
+        modules: [module()],
+        visionStreamer: VisionStreamer(source: camera),
+      );
+      await expectLater(
+        detector.start(),
+        throwsA(
+          isA<ProctorModuleException>().having(
+            (e) => e.message,
+            'message',
+            contains('$bundle.bundle'),
+          ),
+        ),
+      );
+      expect(detector.isRunning, isFalse);
+      await detector.dispose();
+    });
+  }
 
   test('a snapshot is the last picture, and nothing without one', () async {
     final camera = FakeFrameSource();

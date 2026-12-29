@@ -143,6 +143,7 @@ class FakePhone {
         'getEnvironment' => environment,
         'setOverlaysHidden' => true,
         'encodeJpeg' => Uint8List.fromList([1, 2, 3]),
+        'hasBundle' => bundles.contains(call.arguments),
         _ => null,
       };
     });
@@ -181,6 +182,9 @@ class FakePhone {
 
   int cameraStatus = granted;
   Map<String, bool> environment = {};
+
+  /// The models in the app, for iOS.
+  Set<String> bundles = {};
   final List<MethodCall> calls = [];
   MockStreamHandlerEventSink? sink;
   int listens = 0;

@@ -8,6 +8,7 @@ import '../core/proctor_module.dart';
 import '../core/permission_result.dart';
 import '../events/event_types.dart';
 import '../src/platform/camera_permission.dart';
+import '../src/platform/method_channels.dart';
 import '../src/util/failure_watch.dart';
 import '../src/util/proctor_log.dart';
 import '../src/util/signal_gate.dart';
@@ -137,7 +138,12 @@ class FaceDetectionModule extends ProctorModule with VisionStreamerConsumer {
 
   @override
   Future<void> initialize() async {
-    _analyzer ??= MlKitFaceAnalyzer(minFaceSize: minFaceSize);
+    if (_analyzer != null) return;
+    await ProctorPlatform.instance.requireModels(
+      'GoogleMVFaceDetectorResources',
+      module: name,
+    );
+    _analyzer = MlKitFaceAnalyzer(minFaceSize: minFaceSize);
   }
 
   @override

@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "com.example.example"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler asks for this version; Flutter's own is still 36
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
